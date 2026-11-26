@@ -1,22 +1,51 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <!-- Types -->
-  <xs:simpleType name="Dimension">
+
+<!-- Types -->
+<xs:simpleType name="Dimension">
     <xs:restriction base="xs:string">
       <xs:pattern value="\d+\.\d+,\s*\d+\.\d+" /> <!-- the pattern is x.x,x.x -->
     </xs:restriction>
-  </xs:simpleType>
+</xs:simpleType>
 
-  <xs:simpleType name="Color">
+<xs:simpleType name="Color">
     <xs:restriction base="xs:string">
-      <xs:pattern value="#*[0-9a-fA-F]{8}" />
+      <xs:pattern value="#[0-9a-fA-F]{8}" />
     </xs:restriction>
-  </xs:simpleType>
+</xs:simpleType>
+
+<xs:simpleType name="GamepadButton">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="17" />
+    </xs:restriction>
+</xs:simpleType>
+
+ <xs:simpleType name="GamepadAxis">
+   <xs:restriction base="xs:string">
+     <xs:pattern value="[0-5],\s*[0-5]" />
+   </xs:restriction>
+ </xs:simpleType>
+
+ <xs:simpleType name="KeyboardKey">
+   <xs:restriction base="xs:string">
+     <xs:pattern value="[a-zA-z]{1}" />
+   </xs:restriction>
+ </xs:simpleType>
+
+ <xs:simpleType name="CornerRound">
+   <xs:restriction base="xs:float">
+     <xs:minInclusive value="0.0" />
+     <xs:maxInclusive value="1.0" />
+   </xs:restriction>
+ </xs:simpleType>
 
   <!-- Nodes -->
   <xs:element name="Joystick">
     <xs:complexType>
       <xs:attribute name="position" type="Dimension" use="required" />
-      <xs:attribute name="radius" type="xs:decimal" use="required" />
+      <xs:attribute name="radius" type="xs:float" use="required" />
+      <xs:attribute name="axis" type="GamepadAxis" use="optional" default="0, 1" />
+      <xs:attribute name="keys" type="xs:string" use="optional" default="left,right,up,down" />
       <xs:attribute name="color" type="Color" use="optional" default="#000000FF" />
     </xs:complexType>
   </xs:element>
@@ -25,9 +54,10 @@
     <xs:complexType>
       <xs:attribute name="position" type="Dimension" use="required" />
       <xs:attribute name="size" type="Dimension" use="required" />
-      <xs:attribute name="key" type="xs:positiveInteger" use="required" />
 
-      <xs:attribute name="corner_round" type="xs:float" use="optional" default="0" />
+      <xs:attribute name="key" type="KeyboardKey" use="optional" default="a" />
+      <xs:attribute name="btn" type="GamepadButton" use="optional" default="0" />
+      <xs:attribute name="corner_round" type="CornerRound" use="optional" default="0.0" />
       <xs:attribute name="corner_detail" type="xs:positiveInteger" use="optional" default="30" />
       <xs:attribute name="text" type="xs:string" use="optional" default="Button" />
       <xs:attribute name="fg_color" type="Color" use="optional" default="#000000FF" />
@@ -44,7 +74,6 @@
       <xs:attribute name="color" type="Color" use="optional" default="#000000FF" />
     </xs:complexType>
   </xs:element>
-
 
   <xs:element name="Panel">
     <xs:complexType>
