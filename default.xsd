@@ -1,0 +1,65 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!-- Types -->
+  <xs:simpleType name="Dimension">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d+\.\d+,\s*\d+\.\d+" /> <!-- the pattern is x.x,x.x -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Color">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="#*[0-9a-fA-F]{8}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Nodes -->
+  <xs:element name="Joystick">
+    <xs:complexType>
+      <xs:attribute name="position" type="Dimension" use="required" />
+      <xs:attribute name="radius" type="xs:decimal" use="required" />
+      <xs:attribute name="color" type="Color" use="optional" default="#000000FF" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Button">
+    <xs:complexType>
+      <xs:attribute name="position" type="Dimension" use="required" />
+      <xs:attribute name="size" type="Dimension" use="required" />
+      <xs:attribute name="key" type="xs:positiveInteger" use="required" />
+
+      <xs:attribute name="corner_round" type="xs:float" use="optional" default="0" />
+      <xs:attribute name="corner_detail" type="xs:positiveInteger" use="optional" default="30" />
+      <xs:attribute name="text" type="xs:string" use="optional" default="Button" />
+      <xs:attribute name="fg_color" type="Color" use="optional" default="#000000FF" />
+      <xs:attribute name="font_size" type="xs:positiveInteger" use="optional" default="20" />
+      <xs:attribute name="color" type="Color" use="optional" default="#FF0000FF" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="Label">
+    <xs:complexType>
+      <xs:attribute name="position" type="Dimension" use="required" />
+      <xs:attribute name="text" type="xs:string" use="optional" default="Label" />
+      <xs:attribute name="font_size" type="xs:positiveInteger" use="optional" default="20" />
+      <xs:attribute name="color" type="Color" use="optional" default="#000000FF" />
+    </xs:complexType>
+  </xs:element>
+
+
+  <xs:element name="Panel">
+    <xs:complexType>
+      <xs:attribute name="position" type="Dimension" use="required" />
+      <xs:attribute name="size" type="Dimension" use="required" />
+      <xs:attribute name="color" type="Color" use="optional" default="#00FF00FF" />
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Main element -->
+  <xs:element name="Interface">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:any maxOccurs="unbounded" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
